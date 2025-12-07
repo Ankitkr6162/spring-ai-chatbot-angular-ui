@@ -1,0 +1,23 @@
+<div class="chat-wrapper">
+  <div class="chat-box" #chatContainer>
+
+    <div *ngFor="let msg of messages" [ngClass]="msg.from">
+      <div class="bubble">{{ msg.text }}</div>
+    </div>
+
+    <div *ngIf="loading" class="bot">
+      <div class="bubble typing">Typing...</div>
+    </div>
+
+  </div>
+
+  <div class="input-area">
+    <input 
+      type="text"
+      [(ngModel)]="userMessage"
+      (keyup.enter)="sendMessage()"
+      placeholder="Ask something..."
+    />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
