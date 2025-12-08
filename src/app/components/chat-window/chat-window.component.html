@@ -1,23 +1,59 @@
-<div class="chat-wrapper">
-  <div class="chat-box" #chatContainer>
+<div class="chat-container" [class.dark]="darkMode">
 
-    <div *ngFor="let msg of messages" [ngClass]="msg.from">
-      <div class="bubble">{{ msg.text }}</div>
+  <!-- HEADER -->
+  <div class="chat-header">
+    <div class="header-left">
+      <div class="logo">
+        <img src="assets/bot.webp" alt="logo" />
+      </div>
+      <div>
+        <h2>AskAnyDoc</h2>
+        <p>“Your documents speak. I answer.”</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGES AREA -->
+  <div class="messages" #chatContainer>
+
+    <!-- Chat Messages -->
+    <div *ngFor="let msg of messages" class="message-row" [ngClass]="msg.from">
+
+      <!-- Bot Avatar (always shown for bot messages) -->
+      <img *ngIf="msg.from === 'bot'" src="assets/bot.webp" class="avatar" />
+
+      <div class="message-bubble">
+        <div class="bubble-text">{{ msg.text }}</div>
+        <div class="time">{{ msg.time }}</div>
+      </div>
+
     </div>
 
-    <div *ngIf="loading" class="bot">
-      <div class="bubble typing">Typing...</div>
+    <!-- Typing Animation Row -->
+    <div *ngIf="loading" class="message-row bot">
+      <img src="assets/bot.webp" class="avatar" />
+
+      <div class="message-bubble typing-bubble">
+        <div class="typing-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
     </div>
+
 
   </div>
 
+  <!-- INPUT AREA -->
   <div class="input-area">
-    <input 
-      type="text"
-      [(ngModel)]="userMessage"
-      (keyup.enter)="sendMessage()"
-      placeholder="Ask something..."
-    />
-    <button (click)="sendMessage()">Send</button>
+
+    <!-- Upload Document Button -->
+    <label class="upload-btn">
+      <input type="file" multiple (change)="uploadDocuments($event)" />
+      📎
+    </label>
+
+    <input type="text" placeholder="Reply..." [(ngModel)]="userMessage" (keyup.enter)="sendMessage()" />
+
+    <button class="send-btn" (click)="sendMessage()">➤</button>
   </div>
 </div>

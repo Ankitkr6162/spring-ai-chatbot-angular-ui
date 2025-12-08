@@ -1,5 +1,15 @@
-.layout {
-  display: grid;
-  grid-template-columns: 3fr 1fr;
+.background {
   height: 100vh;
+  width: 100vw;
+
+  background:
+    radial-gradient(circle at top left, rgba(120, 80, 255, 0.35), transparent 60%),
+    radial-gradient(circle at top right, rgba(255, 90, 200, 0.35), transparent 70%),
+    radial-gradient(circle at bottom left, rgba(255, 180, 90, 0.25), transparent 70%),
+    #ffffff;
 }
+
+
+
+
+

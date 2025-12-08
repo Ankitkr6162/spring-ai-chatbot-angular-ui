@@ -13,13 +13,13 @@ export class DocumentService {
 
 uploadMultiple(files: FileList) {
   const formData = new FormData();
-
   Array.from(files).forEach(file => {
-    formData.append('files', file);  // key must match backend
+    formData.append('files', file);
   });
 
   return this.http.post(`${this.baseUrl}/upload`, formData);
 }
+
 
 
   list(): Observable<any> {
